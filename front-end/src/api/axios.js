@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.VITE_API_URL || "/api";
+// Default to live Render backend, with local override support via VITE_API_URL
+const baseURL = import.meta.env.VITE_API_URL || "https://hospital-management-project-rjq3.onrender.com/api";
 
 const api = axios.create({
   baseURL,
