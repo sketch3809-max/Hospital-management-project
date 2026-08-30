@@ -217,10 +217,20 @@ body {
 .reception-sidebar a:hover,
 .pharmacy-sidebar a:hover,
 .laboratory-sidebar a:hover,
-.billing-sidebar a:hover {
+.billing-sidebar a:hover,
+.sidebar a.active,
+.admin-sidebar a.active,
+.doctor-sidebar a.active,
+.patient-sidebar a.active,
+.reception-sidebar a.active,
+.pharmacy-sidebar a.active,
+.laboratory-sidebar a.active,
+.billing-sidebar a.active {
   background: white;
   color: #0b5ed7;
   transform: translateX(4px);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .sidebar-logout-btn {

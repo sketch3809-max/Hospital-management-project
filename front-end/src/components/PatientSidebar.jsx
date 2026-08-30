@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 
-function PatientSidebar() {
+function PatientSidebar({ activeTab = "dashboard", onSelectTab }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
   const { logout } = useAuth();
@@ -13,6 +13,27 @@ function PatientSidebar() {
   };
 
   const closeMobile = () => setMobileOpen(false);
+
+  const handleItemClick = (tabKey, e) => {
+    e.preventDefault();
+    closeMobile();
+    if (onSelectTab) {
+      onSelectTab(tabKey);
+    } else {
+      navigate(`/patient?tab=${tabKey}`);
+    }
+  };
+
+  const menuItems = [
+    { key: "dashboard", label: "Dashboard", icon: "📊" },
+    { key: "appointment", label: "Book Appointment", icon: "📅" },
+    { key: "prescriptions", label: "Prescriptions", icon: "💊" },
+    { key: "lab-reports", label: "Lab Reports", icon: "🧪" },
+    { key: "billing", label: "Billing", icon: "💳" },
+    { key: "payment-history", label: "Payment History", icon: "📜" },
+    { key: "ai-assistant", label: "AI Assistant", icon: "🤖" },
+    { key: "profile", label: "Profile", icon: "👤" },
+  ];
 
   return (
     <>
@@ -38,30 +59,18 @@ function PatientSidebar() {
         </div>
 
         <ul>
-          <li>
-            <Link to="/patient" onClick={closeMobile}>Dashboard</Link>
-          </li>
-          <li>
-            <Link to="/appointment" onClick={closeMobile}>Book Appointment</Link>
-          </li>
-          <li>
-            <Link to="/prescription" onClick={closeMobile}>Prescriptions</Link>
-          </li>
-          <li>
-            <Link to="/lab-report" onClick={closeMobile}>Lab Reports</Link>
-          </li>
-          <li>
-            <Link to="/payment" onClick={closeMobile}>Billing</Link>
-          </li>
-          <li>
-            <Link to="/payment-history" onClick={closeMobile}>Payment History</Link>
-          </li>
-          <li>
-            <Link to="/ai-assistant" onClick={closeMobile}>AI Assistant</Link>
-          </li>
-          <li>
-            <Link to="/profile" onClick={closeMobile}>Profile</Link>
-          </li>
+          {menuItems.map((item) => (
+            <li key={item.key}>
+              <a
+                href={`#${item.key}`}
+                className={activeTab === item.key ? "active" : ""}
+                onClick={(e) => handleItemClick(item.key, e)}
+              >
+                <span className="sidebar-item-icon">{item.icon}</span>{" "}
+                <span className="sidebar-item-label">{item.label}</span>
+              </a>
+            </li>
+          ))}
           <li>
             <button onClick={handleLogout} className="sidebar-logout-btn">
               🚪 Logout
