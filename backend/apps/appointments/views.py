@@ -4,7 +4,7 @@ from .serializers import AppointmentSerializer, PrescriptionSerializer
 
 
 class AppointmentViewSet(viewsets.ModelViewSet):
-    queryset = Appointment.objects.select_related('patient__user', 'doctor__user').all()
+    queryset = Appointment.objects.select_related('patient__user', 'doctor__user').all().order_by('-appointment_date', '-appointment_time', '-id')
     serializer_class = AppointmentSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['status', 'doctor', 'patient', 'appointment_date']
@@ -24,7 +24,7 @@ class AppointmentViewSet(viewsets.ModelViewSet):
 
 
 class PrescriptionViewSet(viewsets.ModelViewSet):
-    queryset = Prescription.objects.select_related('appointment').all()
+    queryset = Prescription.objects.select_related('appointment').all().order_by('-created_at', '-id')
     serializer_class = PrescriptionSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['appointment']

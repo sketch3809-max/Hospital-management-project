@@ -4,7 +4,7 @@ from .serializers import MedicineSerializer, MedicineOrderSerializer
 
 
 class MedicineViewSet(viewsets.ModelViewSet):
-    queryset = Medicine.objects.all()
+    queryset = Medicine.objects.all().order_by('name', 'id')
     serializer_class = MedicineSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['category']
@@ -12,7 +12,7 @@ class MedicineViewSet(viewsets.ModelViewSet):
 
 
 class MedicineOrderViewSet(viewsets.ModelViewSet):
-    queryset = MedicineOrder.objects.select_related('patient__user', 'medicine').all()
+    queryset = MedicineOrder.objects.select_related('patient__user', 'medicine').all().order_by('-created_at', '-id')
     serializer_class = MedicineOrderSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['status', 'patient']

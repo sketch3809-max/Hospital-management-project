@@ -4,14 +4,14 @@ from .serializers import LabTestSerializer, LabReportSerializer
 
 
 class LabTestViewSet(viewsets.ModelViewSet):
-    queryset = LabTest.objects.all()
+    queryset = LabTest.objects.all().order_by('name', 'id')
     serializer_class = LabTestSerializer
     permission_classes = [permissions.IsAuthenticated]
     search_fields = ['name']
 
 
 class LabReportViewSet(viewsets.ModelViewSet):
-    queryset = LabReport.objects.select_related('patient__user', 'test', 'doctor__user').all()
+    queryset = LabReport.objects.select_related('patient__user', 'test', 'doctor__user').all().order_by('-created_at', '-id')
     serializer_class = LabReportSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['status', 'patient', 'doctor']

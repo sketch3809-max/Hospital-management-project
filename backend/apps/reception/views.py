@@ -4,7 +4,7 @@ from .serializers import VisitorLogSerializer
 
 
 class VisitorLogViewSet(viewsets.ModelViewSet):
-    queryset = VisitorLog.objects.select_related('patient__user').all()
+    queryset = VisitorLog.objects.select_related('patient__user').all().order_by('-check_in_time', '-id')
     serializer_class = VisitorLogSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['patient']

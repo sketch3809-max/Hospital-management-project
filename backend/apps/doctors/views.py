@@ -5,14 +5,14 @@ from apps.accounts.permissions import IsAdminOrReadOnly
 
 
 class DepartmentViewSet(viewsets.ModelViewSet):
-    queryset = Department.objects.all()
+    queryset = Department.objects.all().order_by('name', 'id')
     serializer_class = DepartmentSerializer
     permission_classes = [IsAdminOrReadOnly]
     search_fields = ['name']
 
 
 class DoctorViewSet(viewsets.ModelViewSet):
-    queryset = Doctor.objects.select_related('user', 'department').all()
+    queryset = Doctor.objects.select_related('user', 'department').all().order_by('-id')
     serializer_class = DoctorSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['department', 'is_available', 'specialization']
