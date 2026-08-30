@@ -1,0 +1,48 @@
+.invoice-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f4f7fc;
+    padding: 30px;
+}
+
+.invoice-card {
+    width: 700px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.invoice-card h1 {
+    text-align: center;
+    color: #0f4c81;
+    margin-bottom: 25px;
+}
+
+.invoice-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.invoice-card td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.invoice-card button {
+    width: 100%;
+    padding: 12px;
+    background: #0f4c81;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.invoice-card button:hover {
+    background: #1565c0;
+}

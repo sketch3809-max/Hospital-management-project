@@ -1,0 +1,56 @@
+.inventory-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f4f7fc;
+    padding: 30px;
+}
+
+.inventory-form {
+    width: 650px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.inventory-form h1 {
+    text-align: center;
+    color: #0f4c81;
+    margin-bottom: 25px;
+}
+
+.inventory-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.inventory-form label {
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.inventory-form input,
+.inventory-form select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.inventory-form button {
+    margin-top: 20px;
+    padding: 12px;
+    background: #0f4c81;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.inventory-form button:hover {
+    background: #1565c0;
+}

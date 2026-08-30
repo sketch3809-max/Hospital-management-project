@@ -1,0 +1,70 @@
+import axios from "axios";
+
+const baseURL = import.meta.env.VITE_API_URL || "/api";
+
+const api = axios.create({
+  baseURL,
+  headers: { "Content-Type": "application/json" },
+});
+
+// Attach access token to every request
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("access");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+// Auto-refresh expired access tokens (simplejwt)
+let isRefreshing = false;
+let pendingQueue = [];
+
+const processQueue = (error, token = null) => {
+  pendingQueue.forEach((p) => (error ? p.reject(error) : p.resolve(token)));
+  pendingQueue = [];
+};
+
+api.interceptors.response.use(
+  (res) => res,
+  async (err) => {
+    const original = err.config;
+
+    if (err.response?.status === 401 && !original._retry) {
+      if (isRefreshing) {
+        return new Promise((resolve, reject) => {
+          pendingQueue.push({ resolve, reject });
+        }).then((token) => {
+          original.headers.Authorization = `Bearer ${token}`;
+          return api(original);
+        });
+      }
+
+      original._retry = true;
+      isRefreshing = true;
+      const refresh = localStorage.getItem("refresh");
+
+      try {
+        if (!refresh) throw new Error("No refresh token");
+        const { data } = await axios.post(`${baseURL}/auth/refresh/`, { refresh });
+        localStorage.setItem("access", data.access);
+        processQueue(null, data.access);
+        original.headers.Authorization = `Bearer ${data.access}`;
+        return api(original);
+      } catch (refreshErr) {
+        processQueue(refreshErr, null);
+        localStorage.removeItem("access");
+        localStorage.removeItem("refresh");
+        localStorage.removeItem("user");
+        if (!window.location.pathname.startsWith("/login")) {
+          window.location.href = "/login";
+        }
+        return Promise.reject(refreshErr);
+      } finally {
+        isRefreshing = false;
+      }
+    }
+
+    return Promise.reject(err);
+  }
+);
+
+export default api;

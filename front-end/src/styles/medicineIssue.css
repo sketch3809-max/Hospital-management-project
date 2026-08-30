@@ -1,0 +1,55 @@
+.medicine-issue-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f4f7fc;
+    padding: 30px;
+}
+
+.medicine-issue-card {
+    width: 650px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.medicine-issue-card h1 {
+    text-align: center;
+    color: #0f4c81;
+    margin-bottom: 25px;
+}
+
+.medicine-issue-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.medicine-issue-card label {
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.medicine-issue-card input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.medicine-issue-card button {
+    margin-top: 20px;
+    padding: 12px;
+    background: #0f4c81;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.medicine-issue-card button:hover {
+    background: #1565c0;
+}

@@ -1,0 +1,47 @@
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at top left, rgba(14, 116, 144, 0.12), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(15, 118, 110, 0.1), transparent 50%),
+    linear-gradient(160deg, #f0f7fa 0%, #e8f1f4 45%, #f5f8fa 100%);
+}
+
+.auth-layout-panel {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-brand {
+  display: inline-block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0e7490;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.auth-title {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  color: #0f172a;
+}
+
+.auth-subtitle {
+  margin: 0 0 20px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 480px) {
+  .auth-layout {
+    padding: 16px;
+  }
+
+  .auth-title {
+    font-size: 1.45rem;
+  }
+}

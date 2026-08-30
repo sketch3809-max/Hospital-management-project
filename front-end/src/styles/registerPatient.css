@@ -1,0 +1,61 @@
+.register-patient-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f4f7fc;
+    padding: 30px;
+}
+
+.register-patient-card {
+    width: 700px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.register-patient-card h1 {
+    text-align: center;
+    color: #0f4c81;
+    margin-bottom: 25px;
+}
+
+.register-patient-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.register-patient-card label {
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.register-patient-card input,
+.register-patient-card select,
+.register-patient-card textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.register-patient-card textarea {
+    resize: vertical;
+}
+
+.register-patient-card button {
+    margin-top: 20px;
+    padding: 12px;
+    background: #0f4c81;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.register-patient-card button:hover {
+    background: #1565c0;
+}

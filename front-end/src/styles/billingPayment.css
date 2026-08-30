@@ -1,0 +1,651 @@
+/* =========================================================
+   Hospital Management System - 3-Step Billing & Payment Flow
+   Theme: Hospital Blue / Navy (#0f4c81, #0d6efd), Clean Slate (#f4f7fc)
+   ========================================================= */
+
+.billing-payment-page {
+  min-height: 100vh;
+  background: #f4f7fc;
+  padding: 30px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+}
+
+.billing-wizard-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* --- Brand / Page Title --- */
+.wizard-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.wizard-header h1 {
+  color: #0f4c81;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.wizard-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================================================
+   1. Stepper Progress Bar (1 -> 2 -> 3)
+   ========================================================= */
+.stepper-container {
+  background: white;
+  padding: 22px 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(15, 76, 129, 0.08);
+  margin-bottom: 24px;
+}
+
+.stepper-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.stepper-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.step-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  transition: all 0.25s ease;
+  border: 2px solid #e2e8f0;
+}
+
+.stepper-step.active .step-circle {
+  background: #0f4c81;
+  color: white;
+  border-color: #0f4c81;
+  box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.2);
+}
+
+.stepper-step.completed .step-circle {
+  background: #059669;
+  color: white;
+  border-color: #059669;
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #64748b;
+  transition: color 0.25s ease;
+}
+
+.stepper-step.active .step-label {
+  color: #0f4c81;
+}
+
+.stepper-step.completed .step-label {
+  color: #059669;
+}
+
+.stepper-line {
+  flex: 1;
+  height: 3px;
+  background: #e2e8f0;
+  margin: 0 14px 22px 14px;
+  transition: background 0.3s ease;
+}
+
+.stepper-line.completed {
+  background: #059669;
+}
+
+/* =========================================================
+   2. Collapsible Bill Summary Card (Like Reference Image)
+   ========================================================= */
+.bill-summary-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.bill-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #ffffff;
+  cursor: pointer;
+  border-bottom: 1px solid #e2e8f0;
+  user-select: none;
+}
+
+.bill-summary-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.bill-summary-toggle {
+  font-size: 18px;
+  color: #64748b;
+  transition: transform 0.2s ease;
+}
+
+.bill-summary-toggle.open {
+  transform: rotate(180deg);
+}
+
+.bill-summary-content {
+  padding: 18px 20px;
+}
+
+.bill-summary-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.bill-summary-meta strong {
+  color: #1e293b;
+}
+
+.bill-summary-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.bill-summary-total-label {
+  font-size: 14px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.bill-summary-total-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f4c81;
+}
+
+/* =========================================================
+   3. Wizard Card Form Body
+   ========================================================= */
+.wizard-content-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(15, 76, 129, 0.08);
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 750;
+  color: #0f4c81;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-top: 24px;
+  margin-bottom: 16px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title:first-child {
+  margin-top: 0;
+}
+
+/* Form Grids */
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-grid-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 6px;
+}
+
+.form-group label span.req {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #0f4c81;
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+}
+
+.form-group input[readonly] {
+  background: #f8fafc;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+/* Quick Charge Presets */
+.preset-chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.preset-chip {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #0f4c81;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-chip:hover {
+  background: #0f4c81;
+  color: white;
+  border-color: #0f4c81;
+}
+
+/* Payment Method Cards (Step 2) */
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.payment-method-card {
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.payment-method-card:hover {
+  border-color: #94a3b8;
+  transform: translateY(-2px);
+}
+
+.payment-method-card.selected {
+  border-color: #0f4c81;
+  background: #f0f7ff;
+  box-shadow: 0 2px 10px rgba(15, 76, 129, 0.15);
+}
+
+.payment-method-icon {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.payment-method-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.payment-method-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Checkbox & Terms */
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #0f4c81;
+  cursor: pointer;
+}
+
+/* Notice Box */
+.notice-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 20px;
+  line-height: 1.5;
+}
+
+.notice-box a {
+  color: #0f4c81;
+  text-decoration: underline;
+}
+
+/* =========================================================
+   4. Step 3: Review & Summary Table
+   ========================================================= */
+.review-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px 0;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.review-table th {
+  background: #0f4c81;
+  color: white;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.review-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+  color: #334155;
+}
+
+.review-table tr:last-child td {
+  border-bottom: none;
+}
+
+.review-table .total-row td {
+  background: #f8fafc;
+  font-weight: 800;
+  font-size: 16px;
+  color: #0f4c81;
+  border-top: 2px solid #cbd5e1;
+}
+
+/* Patient Review Card */
+.patient-review-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  background: #f8fafc;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.patient-review-summary p {
+  margin: 0 0 6px 0;
+  color: #475569;
+}
+
+.patient-review-summary strong {
+  color: #0f4c81;
+}
+
+/* =========================================================
+   5. Action Buttons (Footer)
+   ========================================================= */
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-primary {
+  background: #0f4c81;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.2);
+}
+
+.btn-primary:hover {
+  background: #1565c0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-confirm-pay {
+  background: #059669;
+  color: white;
+  border: none;
+  padding: 14px 34px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+}
+
+.btn-confirm-pay:hover {
+  background: #047857;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   6. Post-Payment Success Screen
+   ========================================================= */
+.payment-success-card {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.success-badge-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  color: #059669;
+  font-size: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px auto;
+  border: 3px solid #059669;
+}
+
+.payment-success-card h2 {
+  color: #059669;
+  font-size: 24px;
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+
+.payment-success-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.receipt-details-box {
+  max-width: 480px;
+  margin: 0 auto 28px auto;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+  color: #475569;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.receipt-row:last-child {
+  border-bottom: none;
+  padding-top: 10px;
+  font-weight: 750;
+  font-size: 16px;
+  color: #0f4c81;
+}
+
+.success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Print Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .receipt-details-box,
+  .receipt-details-box * {
+    visibility: visible;
+  }
+  .receipt-details-box {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-grid-3,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .payment-methods-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .patient-review-summary {
+    grid-template-columns: 1fr;
+  }
+  .stepper-bar {
+    gap: 4px;
+  }
+  .step-label {
+    font-size: 10px;
+  }
+}

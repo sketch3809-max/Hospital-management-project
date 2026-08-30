@@ -1,0 +1,117 @@
+.reception-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f7fc;
+}
+
+
+
+.reception-sidebar {
+  width: 240px;
+  background: #0f4c81;
+  color: white;
+  padding: 20px;
+}
+
+.reception-sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.reception-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.reception-sidebar ul li {
+  margin: 18px 0;
+}
+
+.reception-sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.reception-sidebar ul li a:hover {
+  color: #ffd166;
+}
+
+
+
+.reception-content {
+  flex: 1;
+  padding: 30px;
+}
+
+
+
+.reception-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.reception-profile {
+  background: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+
+
+.reception-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.reception-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.reception-card h3 {
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.reception-card h2 {
+  color: #0f4c81;
+}
+
+
+
+.reception-table {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.reception-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.reception-table th,
+.reception-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.reception-table th {
+  background: #0f4c81;
+  color: white;
+}
+
+.reception-table tr:nth-child(even) {
+  background: #f9f9f9;
+}

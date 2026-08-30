@@ -1,0 +1,61 @@
+.lab-tests-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f4f7fc;
+    padding: 30px;
+}
+
+.lab-tests-card {
+    width: 700px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.lab-tests-card h1 {
+    text-align: center;
+    color: #0f4c81;
+    margin-bottom: 25px;
+}
+
+.lab-tests-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.lab-tests-card label {
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+.lab-tests-card input,
+.lab-tests-card select,
+.lab-tests-card textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.lab-tests-card textarea {
+    resize: vertical;
+}
+
+.lab-tests-card button {
+    margin-top: 20px;
+    padding: 12px;
+    background: #0f4c81;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.lab-tests-card button:hover {
+    background: #1565c0;
+}

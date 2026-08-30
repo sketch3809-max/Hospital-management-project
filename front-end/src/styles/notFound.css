@@ -1,0 +1,60 @@
+.notfound-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f4c81, #0b5ed7);
+}
+
+.notfound-card {
+  background: white;
+  padding: 50px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+}
+
+.notfound-code {
+  font-size: 100px;
+  font-weight: 800;
+  color: #0b5ed7;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.notfound-card h1 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.notfound-card p {
+  color: #666;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.notfound-card button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  background: #0b5ed7;
+  transition: 0.3s;
+}
+
+.notfound-card button:hover {
+  background: #0849a8;
+}
+
+@media (max-width: 600px) {
+  .notfound-card {
+    padding: 30px;
+  }
+  .notfound-code {
+    font-size: 72px;
+  }
+}

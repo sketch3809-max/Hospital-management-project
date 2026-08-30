@@ -1,0 +1,71 @@
+.unauthorized-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff5252, #d32f2f);
+}
+
+.unauthorized-card {
+  background: white;
+  padding: 50px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+}
+
+.unauthorized-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.unauthorized-card h1 {
+  color: #c62828;
+  margin-bottom: 15px;
+}
+
+.unauthorized-card p {
+  color: #666;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.unauthorized-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.unauthorized-actions button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  background: #0b5ed7;
+  transition: 0.3s;
+}
+
+.unauthorized-actions button:hover {
+  background: #0849a8;
+}
+
+.unauthorized-actions button.secondary {
+  background: #757575;
+}
+
+.unauthorized-actions button.secondary:hover {
+  background: #616161;
+}
+
+@media (max-width: 600px) {
+  .unauthorized-card {
+    padding: 30px;
+  }
+  .unauthorized-actions {
+    flex-direction: column;
+  }
+}
