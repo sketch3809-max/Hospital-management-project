@@ -1,60 +1,84 @@
 .labreport-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: #f4f7fc;
-    padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f4f7fc;
+  padding: 24px 16px;
 }
 
 .labreport-form {
-    width: 650px;
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 650px;
+  background: white;
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef2f7;
 }
 
 .labreport-form h1 {
-    text-align: center;
-    color: #0f4c81;
-    margin-bottom: 25px;
+  text-align: center;
+  color: #0f4c81;
+  margin-bottom: 24px;
+  font-size: clamp(22px, 3.5vw, 28px);
 }
 
 .labreport-form form {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .labreport-form label {
-    margin-top: 12px;
-    margin-bottom: 6px;
-    font-weight: bold;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
 }
 
 .labreport-form input,
+.labreport-form select,
 .labreport-form textarea {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 15px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+  background: white;
+  transition: border-color 0.2s;
+}
+
+.labreport-form input:focus,
+.labreport-form select:focus,
+.labreport-form textarea:focus {
+  outline: none;
+  border-color: #0f4c81;
 }
 
 .labreport-form textarea {
-    resize: vertical;
+  resize: vertical;
 }
 
 .labreport-form button {
-    margin-top: 20px;
-    padding: 12px;
-    background: #0f4c81;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
+  margin-top: 24px;
+  padding: 14px;
+  background: #0f4c81;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
 .labreport-form button:hover {
-    background: #1565c0;
+  background: #1565c0;
+}
+
+@media (max-width: 480px) {
+  .labreport-form {
+    padding: 24px 16px;
+  }
 }

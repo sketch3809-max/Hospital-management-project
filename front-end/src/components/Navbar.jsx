@@ -1,37 +1,55 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => setIsOpen((prev) => !prev);
+  const closeMenu = () => setIsOpen(false);
+
   return (
     <nav className="navbar">
-
-      <div className="logo">
-        🏥 Hospital AI
+      <div className="navbar-brand">
+        <Link to="/" className="logo" onClick={closeMenu}>
+          🏥 Hospital AI
+        </Link>
+        <button
+          className="mobile-menu-btn"
+          onClick={toggleMenu}
+          aria-label="Toggle Navigation"
+          aria-expanded={isOpen}
+        >
+          {isOpen ? "✕" : "☰"}
+        </button>
       </div>
 
-      <ul className="nav-links">
-
+      <ul className={`nav-links ${isOpen ? "nav-active" : ""}`}>
         <li>
-          <Link to="/">Home</Link>
+          <Link to="/" onClick={closeMenu}>
+            Home
+          </Link>
         </li>
-
         <li>
-          <a href="#services">Services</a>
+          <a href="#services" onClick={closeMenu}>
+            Services
+          </a>
         </li>
-
         <li>
-          <a href="#about">About</a>
+          <a href="#about" onClick={closeMenu}>
+            About
+          </a>
         </li>
-
         <li>
-          <Link to="/login">Login</Link>
+          <Link to="/login" className="nav-btn-login" onClick={closeMenu}>
+            Login
+          </Link>
         </li>
-
         <li>
-          <Link to="/register">Register</Link>
+          <Link to="/register" className="nav-btn-register" onClick={closeMenu}>
+            Register
+          </Link>
         </li>
-
       </ul>
-
     </nav>
   );
 }

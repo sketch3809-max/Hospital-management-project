@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { logout } from "../api/auth";
 
 function PharmacySidebar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -9,50 +11,61 @@ function PharmacySidebar() {
     navigate("/login");
   };
 
+  const closeMobile = () => setMobileOpen(false);
+
   return (
-    <div className="pharmacy-sidebar">
+    <>
+      <div className="mobile-sidebar-toggle-bar">
+        <span className="mobile-brand">💊 Pharmacy</span>
+        <button
+          className="mobile-hamburger-btn"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label="Toggle menu"
+        >
+          {mobileOpen ? "✕" : "☰ Menu"}
+        </button>
+      </div>
 
-      <h2>💊 Pharmacy</h2>
+      {mobileOpen && <div className="sidebar-backdrop" onClick={closeMobile} />}
 
-      <ul>
-
-        <li>
-          <Link to="/pharmacy">Dashboard</Link>
-        </li>
-
-        <li>
-          <Link to="/medicine-stock">Medicine Stock</Link>
-        </li>
-
-        <li>
-          <Link to="/medicine-issue">Medicine Issue</Link>
-        </li>
-
-        <li>
-          <Link to="/inventory">Pharmacy Inventory</Link>
-        </li>
-
-        <li>
-          <Link to="/prescription">Prescriptions</Link>
-        </li>
-
-        <li>
-          <Link to="/payment">Billing</Link>
-        </li>
-
-        <li>
-          <Link to="/profile">Profile</Link>
-        </li>
-
-        <li>
-          <button onClick={handleLogout} className="sidebar-logout-btn">
-            🚪 Logout
+      <div className={`pharmacy-sidebar sidebar ${mobileOpen ? "sidebar-mobile-open" : ""}`}>
+        <div className="sidebar-header">
+          <h2>💊 Pharmacy</h2>
+          <button className="sidebar-close-btn" onClick={closeMobile} aria-label="Close menu">
+            ✕
           </button>
-        </li>
+        </div>
 
-      </ul>
-
-    </div>
+        <ul>
+          <li>
+            <Link to="/pharmacy" onClick={closeMobile}>Dashboard</Link>
+          </li>
+          <li>
+            <Link to="/medicine-stock" onClick={closeMobile}>Medicine Stock</Link>
+          </li>
+          <li>
+            <Link to="/medicine-issue" onClick={closeMobile}>Medicine Issue</Link>
+          </li>
+          <li>
+            <Link to="/inventory" onClick={closeMobile}>Pharmacy Inventory</Link>
+          </li>
+          <li>
+            <Link to="/prescription" onClick={closeMobile}>Prescriptions</Link>
+          </li>
+          <li>
+            <Link to="/payment" onClick={closeMobile}>Billing</Link>
+          </li>
+          <li>
+            <Link to="/profile" onClick={closeMobile}>Profile</Link>
+          </li>
+          <li>
+            <button onClick={handleLogout} className="sidebar-logout-btn">
+              🚪 Logout
+            </button>
+          </li>
+        </ul>
+      </div>
+    </>
   );
 }
 

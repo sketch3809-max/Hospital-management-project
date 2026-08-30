@@ -1,42 +1,58 @@
 .medicine-stock-container {
-    display: flex;
-    justify-content: center;
-    padding: 40px;
-    min-height: 100vh;
-    background: #f4f7fc;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  min-height: 100vh;
+  background: #f4f7fc;
 }
 
 .medicine-stock-card {
-    width: 900px;
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 950px;
+  background: white;
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef2f7;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .medicine-stock-card h1 {
-    text-align: center;
-    color: #0f4c81;
-    margin-bottom: 25px;
+  text-align: center;
+  color: #0f4c81;
+  margin-bottom: 24px;
+  font-size: clamp(22px, 3.5vw, 28px);
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
+.medicine-stock-card table {
+  width: 100%;
+  min-width: 550px;
+  border-collapse: collapse;
 }
 
-table th {
-    background: #0f4c81;
-    color: white;
-    padding: 12px;
+.medicine-stock-card th {
+  background: #0f4c81;
+  color: white;
+  padding: 12px 14px;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
-table td {
-    padding: 12px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+.medicine-stock-card td {
+  padding: 12px 14px;
+  text-align: center;
+  border-bottom: 1px solid #eef2f7;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
-table tr:hover {
-    background: #f5f5f5;
+.medicine-stock-card tr:hover {
+  background: #f8fafc;
+}
+
+@media (max-width: 480px) {
+  .medicine-stock-card {
+    padding: 20px 14px;
+  }
 }
