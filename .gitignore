@@ -23,13 +23,10 @@ share/python-wheels/
 MANIFEST
 
 # Virtual Environments
-venv/
-.venv/
-env/
-ENV/
-backend/venv/
-backend/.venv/
-backend/env/
+**/venv/
+**/.venv/
+**/env/
+**/ENV/
 
 # Django
 backend/db.sqlite3
@@ -39,8 +36,7 @@ backend/media/
 backend/staticfiles/
 
 # Node / Frontend
-node_modules/
-front-end/node_modules/
+**/node_modules/
 front-end/dist/
 front-end/dist-ssr/
 npm-debug.log*
