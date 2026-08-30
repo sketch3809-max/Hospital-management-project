@@ -1,0 +1,11 @@
+{
+  "name": "hospital-management-system",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Full Stack Hospital Management System",
+  "scripts": {
+    "dev": "npm --prefix front-end run dev",
+    "build": "npm --prefix front-end run build",
+    "preview": "npm --prefix front-end run preview"
+  }
+}
