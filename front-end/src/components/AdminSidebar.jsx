@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { logout } from "../api/auth";
+import useAuth from "../hooks/useAuth";
+import Logo from "./Logo";
 
 function AdminSidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const handleLogout = () => {
     logout();
@@ -16,7 +18,7 @@ function AdminSidebar() {
   return (
     <>
       <div className="mobile-sidebar-toggle-bar">
-        <span className="mobile-brand">🏥 Hospital AI</span>
+        <span className="mobile-brand"><Logo compact /></span>
         <button
           className="mobile-hamburger-btn"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -30,7 +32,9 @@ function AdminSidebar() {
 
       <div className={`admin-sidebar sidebar ${mobileOpen ? "sidebar-mobile-open" : ""}`}>
         <div className="sidebar-header">
-          <h2 className="admin-logo">🏥 Hospital AI</h2>
+          <div className="admin-logo">
+            <Logo />
+          </div>
           <button className="sidebar-close-btn" onClick={closeMobile} aria-label="Close menu">
             ✕
           </button>

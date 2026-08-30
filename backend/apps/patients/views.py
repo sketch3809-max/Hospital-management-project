@@ -17,7 +17,7 @@ class PatientViewSet(viewsets.ModelViewSet):
 
 
 class MedicalHistoryViewSet(viewsets.ModelViewSet):
-    queryset = MedicalHistory.objects.all().order_by('-recorded_date', '-id')
+    queryset = MedicalHistory.objects.all().order_by('-date_recorded', '-id')
     serializer_class = MedicalHistorySerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['patient', 'doctor']
@@ -25,5 +25,5 @@ class MedicalHistoryViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         user = self.request.user
         if user.role == 'patient':
-            return MedicalHistory.objects.filter(patient__user=user).order_by('-recorded_date', '-id')
+            return MedicalHistory.objects.filter(patient__user=user).order_by('-date_recorded', '-id')
         return super().get_queryset()

@@ -3,69 +3,109 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #ff5252, #d32f2f);
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 20px;
 }
 
 .unauthorized-card {
   background: white;
-  padding: 50px;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   text-align: center;
-  max-width: 450px;
-  width: 90%;
+  max-width: 480px;
+  width: 100%;
 }
 
 .unauthorized-icon {
-  font-size: 64px;
-  margin-bottom: 20px;
+  font-size: 56px;
+  margin-bottom: 16px;
 }
 
 .unauthorized-card h1 {
-  color: #c62828;
-  margin-bottom: 15px;
+  color: #dc2626;
+  font-size: 1.75rem;
+  margin-bottom: 10px;
+  font-weight: 700;
 }
 
 .unauthorized-card p {
-  color: #666;
-  margin-bottom: 30px;
+  color: #64748b;
+  margin-bottom: 20px;
   line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.unauthorized-user-badge {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.unauthorized-user-badge .role-tag {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .unauthorized-actions {
   display: flex;
-  gap: 15px;
-  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .unauthorized-actions button {
-  padding: 12px 24px;
+  padding: 12px 20px;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  color: white;
-  background: #0b5ed7;
-  transition: 0.3s;
+  transition: all 0.2s ease;
 }
 
-.unauthorized-actions button:hover {
-  background: #0849a8;
+.unauthorized-actions .primary-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.unauthorized-actions .primary-btn:hover {
+  background: #1d4ed8;
 }
 
 .unauthorized-actions button.secondary {
-  background: #757575;
+  background: #475569;
+  color: white;
 }
 
 .unauthorized-actions button.secondary:hover {
-  background: #616161;
+  background: #334155;
+}
+
+.unauthorized-actions .outline-btn {
+  background: transparent;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
+.unauthorized-actions .outline-btn:hover {
+  background: #f8fafc;
+  color: #334155;
 }
 
 @media (max-width: 600px) {
   .unauthorized-card {
-    padding: 30px;
-  }
-  .unauthorized-actions {
-    flex-direction: column;
+    padding: 24px;
   }
 }

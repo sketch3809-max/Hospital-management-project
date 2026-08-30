@@ -11,7 +11,7 @@ class LabTestViewSet(viewsets.ModelViewSet):
 
 
 class LabReportViewSet(viewsets.ModelViewSet):
-    queryset = LabReport.objects.select_related('patient__user', 'test', 'doctor__user').all().order_by('-created_at', '-id')
+    queryset = LabReport.objects.select_related('patient__user', 'test', 'doctor__user').all().order_by('-requested_at', '-id')
     serializer_class = LabReportSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['status', 'patient', 'doctor']

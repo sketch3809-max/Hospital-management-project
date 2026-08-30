@@ -27,7 +27,7 @@ class PaymentViewSet(viewsets.ModelViewSet):
     should be implemented here using PAYMENT_KEY_ID / PAYMENT_KEY_SECRET from settings.
     This scaffold only stores the resulting transaction record.
     """
-    queryset = Payment.objects.select_related('invoice__patient__user').all().order_by('-created_at', '-id')
+    queryset = Payment.objects.select_related('invoice__patient__user').all().order_by('-paid_at', '-id')
     serializer_class = PaymentSerializer
     permission_classes = [permissions.IsAuthenticated]
     filterset_fields = ['invoice', 'method']
