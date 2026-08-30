@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   server: {
+    host: true, // Listen on all local IP addresses (0.0.0.0) so mobile phones on the same Wi-Fi can connect
     port: 5173,
     proxy: {
       // Frontend calls /api/* → Django at http://127.0.0.1:8000/api/*
