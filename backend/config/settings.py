@@ -5,7 +5,11 @@ Django settings for the Hospital Management System backend.
 from pathlib import Path
 from datetime import timedelta
 from decouple import config, Csv
-import dj_database_url
+
+try:
+    import dj_database_url
+except ImportError:
+    dj_database_url = None
 
 # ----------------------------------------------------------------
 # Base paths
@@ -19,7 +23,7 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-hospital-mgmt-prod-ke
 DEBUG = config('DEBUG', default=False, cast=bool)
 ALLOWED_HOSTS = config(
     'ALLOWED_HOSTS',
-    default='localhost,127.0.0.1,0.0.0.0,*.onrender.com,*.railway.app,*.vercel.app,*.netlify.app,*',
+    default='localhost,127.0.0.1,0.0.0.0,*.onrender.com,*.railway.app,*.vercel.app,*.now.sh,*.netlify.app,*',
     cast=Csv()
 )
 
@@ -56,7 +60,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',  # must sit above CommonMiddleware
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -109,7 +113,7 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
 # ----------------------------------------------------------------
 DATABASE_URL = config('DATABASE_URL', default=None)
 
-if DATABASE_URL:
+if DATABASE_URL and dj_database_url:
     DATABASES = {
         'default': dj_database_url.config(default=DATABASE_URL, conn_max_age=600)
     }
@@ -157,7 +161,7 @@ USE_TZ = True
 # ----------------------------------------------------------------
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
