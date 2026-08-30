@@ -42,9 +42,18 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
-    """Adds extra user info (role, name) to the JWT response payload."""
+    """Adds extra user info (role, name) to the JWT response payload and supports login via email or username."""
 
     def validate(self, attrs):
+        username_or_email = attrs.get('username')
+        if username_or_email and '@' in username_or_email:
+            try:
+                user_obj = User.objects.filter(email__iexact=username_or_email).first()
+                if user_obj:
+                    attrs['username'] = user_obj.username
+            except Exception:
+                pass
+
         data = super().validate(attrs)
         data['user'] = UserSerializer(self.user).data
         return data

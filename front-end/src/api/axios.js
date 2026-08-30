@@ -29,7 +29,22 @@ api.interceptors.response.use(
   async (err) => {
     const original = err.config;
 
-    if (err.response?.status === 401 && !original._retry) {
+    // Do NOT attempt token refresh on auth endpoints (login, register, refresh) or if already retried
+    const isAuthEndpoint =
+      original?.url?.includes("/auth/login") ||
+      original?.url?.includes("/auth/register") ||
+      original?.url?.includes("/auth/refresh");
+
+    if (err.response?.status === 401 && !original?._retry && !isAuthEndpoint) {
+      const refresh = localStorage.getItem("refresh");
+      if (!refresh) {
+        // No stored session to refresh — reject with the actual error
+        localStorage.removeItem("access");
+        localStorage.removeItem("refresh");
+        localStorage.removeItem("user");
+        return Promise.reject(err);
+      }
+
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           pendingQueue.push({ resolve, reject });
@@ -41,10 +56,8 @@ api.interceptors.response.use(
 
       original._retry = true;
       isRefreshing = true;
-      const refresh = localStorage.getItem("refresh");
 
       try {
-        if (!refresh) throw new Error("No refresh token");
         const { data } = await axios.post(`${baseURL}/auth/refresh/`, { refresh });
         localStorage.setItem("access", data.access);
         processQueue(null, data.access);
@@ -58,7 +71,7 @@ api.interceptors.response.use(
         if (!window.location.pathname.startsWith("/login")) {
           window.location.href = "/login";
         }
-        return Promise.reject(refreshErr);
+        return Promise.reject(err);
       } finally {
         isRefreshing = false;
       }

@@ -59,7 +59,7 @@ export default function Login() {
           <form onSubmit={handleSubmit} noValidate>
             <input
               type="text"
-              placeholder="Username"
+              placeholder="Username or Email"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               autoComplete="username"
