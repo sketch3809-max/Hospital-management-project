@@ -4,6 +4,8 @@ Django settings for the Hospital Management System backend.
 
 from pathlib import Path
 from datetime import timedelta
+import os
+import shutil
 from decouple import config, Csv
 
 try:
@@ -26,12 +28,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Core / security
 # ----------------------------------------------------------------
 SECRET_KEY = config('SECRET_KEY', default='django-insecure-hospital-mgmt-prod-key-change-me-12345')
-DEBUG = config('DEBUG', default=True, cast=bool)
+DEBUG = config('DEBUG', default=False, cast=bool)
 ALLOWED_HOSTS = config(
     'ALLOWED_HOSTS',
-    default='localhost,127.0.0.1,0.0.0.0,*.onrender.com,*.railway.app,*.vercel.app,*.now.sh,*.netlify.app,*',
+    default='localhost,127.0.0.1,0.0.0.0,*.vercel.app,*.now.sh,*.onrender.com,*.railway.app,*.netlify.app,*',
     cast=Csv()
 )
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.vercel.app',
+    'https://*.now.sh',
+    'https://*.onrender.com',
+    'https://*.railway.app',
+]
 
 # ----------------------------------------------------------------
 # Applications
@@ -140,10 +149,23 @@ elif config('USE_POSTGRES', default=False, cast=bool):
         }
     }
 else:
+    # Handle Vercel serverless writable /tmp environment
+    if os.environ.get('VERCEL'):
+        tmp_db = Path('/tmp') / 'db.sqlite3'
+        orig_db = BASE_DIR / 'db.sqlite3'
+        if not tmp_db.exists() and orig_db.exists():
+            try:
+                shutil.copy2(orig_db, tmp_db)
+            except Exception:
+                pass
+        db_path = tmp_db
+    else:
+        db_path = BASE_DIR / 'db.sqlite3'
+
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': db_path,
         }
     }
 
