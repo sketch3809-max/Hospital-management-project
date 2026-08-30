@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "./Logo";
+import DynamicCalendarIcon from "./DynamicCalendarIcon";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -85,7 +86,8 @@ function Navbar() {
               }}
               className="nav-btn-book"
             >
-              📅 Book Appointment
+              <DynamicCalendarIcon size={18} />
+              <span>Book Appointment</span>
             </button>
           </li>
         </ul>

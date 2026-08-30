@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import DynamicCalendarIcon from "./DynamicCalendarIcon";
 
 function Hero() {
   const navigate = useNavigate();
@@ -40,7 +41,8 @@ function Hero() {
               className="btn-hero-primary"
               onClick={() => navigate("/appointment")}
             >
-              📅 Book Appointment
+              <DynamicCalendarIcon size={20} />
+              <span>Book Appointment</span>
             </button>
             <button
               className="btn-hero-secondary"

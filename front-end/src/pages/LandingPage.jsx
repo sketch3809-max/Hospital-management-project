@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import ServiceCard from "../components/ServiceCard";
 import Footer from "../components/Footer";
+import DynamicCalendarIcon from "../components/DynamicCalendarIcon";
 
 import "../styles/landing.css";
 
@@ -389,7 +390,7 @@ function LandingPage() {
 
           <div className="step-card">
             <div className="step-number">2</div>
-            <div className="step-icon">📅</div>
+            <div className="step-icon"><DynamicCalendarIcon size={36} /></div>
             <h3>Book in 60 Seconds</h3>
             <p>Pick your preferred date and time slot. Receive instant SMS & digital portal confirmation.</p>
           </div>
@@ -547,7 +548,8 @@ function LandingPage() {
                 className="btn-cta-primary"
                 onClick={() => navigate("/appointment")}
               >
-                📅 Book Doctor Appointment
+                <DynamicCalendarIcon size={20} />
+                <span>Book Doctor Appointment</span>
               </button>
               <button
                 className="btn-cta-secondary"

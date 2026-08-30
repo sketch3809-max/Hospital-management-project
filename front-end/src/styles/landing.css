@@ -258,6 +258,10 @@ h1, h2, h3, h4, h5, h6 {
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: 0 4px 12px rgba(0, 200, 83, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .nav-btn-book:hover {
@@ -393,6 +397,7 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
 }
 
 .btn-hero-primary:hover {
@@ -1733,6 +1738,10 @@ h1, h2, h3, h4, h5, h6 {
   cursor: pointer;
   transition: 0.2s;
   box-shadow: 0 4px 14px rgba(0, 200, 83, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .btn-cta-primary:hover {
