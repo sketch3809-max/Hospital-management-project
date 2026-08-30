@@ -69,7 +69,12 @@ function Navbar() {
           </li>
           <li className="nav-action-item">
             <Link to="/login" className="nav-btn-login" onClick={closeMenu}>
-              Portal Login
+              Login
+            </Link>
+          </li>
+          <li className="nav-action-item">
+            <Link to="/register" className="nav-btn-register" onClick={closeMenu}>
+              Register
             </Link>
           </li>
           <li className="nav-action-item">
